@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reddit Algorithm Lab</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Reddit Algorithm Lab</h1>
+<p>Compare post-title drafts, try Reddit's real open-source Hot, Best and Controversial formulas, log your posts, and train a tiny neural net on your own results. Nothing is posted anywhere. No virality guarantee.</p></header>
+<main>
+<section class="card"><h2>1. Score a draft</h2>
+<textarea id="draft" rows="6" placeholder="Paste your draft here..."></textarea>
+<div class="row"><label><input type="checkbox" id="media"> Has image or video</label>
+<label><input type="checkbox" id="link"> Has external link</label></div>
+<button id="score">Score draft</button>
+<div id="result" hidden>
+<div class="big"><span id="total">0</span><small>/100 draft score (heuristic)</small></div>
+<ul id="checks"></ul>
+<div class="nn" id="nnout">Neural estimate: log at least 8 posts below to train it.</div></div>
+<p class="note">The score is a rule-of-thumb checklist. It is not Reddit's real score and cannot predict reach.</p></section>
+
+<section class="card"><h2>2. How ranking works</h2>
+<ol class="steps"><li><b>Votes.</b> Each post has upvotes and downvotes. Score is ups minus downs.</li><li><b>Hot.</b> Open-source Hot = sign(score) x log10(max(|score|,1)) + age_seconds_since_Dec_2005 / 45000. Early votes count most, and newer posts get a steady boost.</li><li><b>Best / confidence.</b> Comments (and later "Best") use the lower bound of the Wilson score interval, so 10/10 beats 100/50 only when the data supports it.</li><li><b>Controversial.</b> Posts with many ups and many downs in balance rank high on the controversy sort.</li></ol>
+<p class="note">This is the old open-source Reddit code, archived in 2017. Today's feeds also use personalised ML that Reddit has not published. Treat the formulas as history, not the live ranker.</p>
+<p class="note src">Sources:</p><ul class="src"><li><a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/db/_sorts.pyx">reddit-archive/reddit: sorts (Hot, Confidence, Controversy)</a></li><li><a href="https://github.com/reddit-archive/reddit">reddit-archive/reddit repository (archived Nov 2017)</a></li></ul></section>
+
+<section class="card"><h2>Reddit sort calculator (real open-source formulas)</h2>
+<div class="grid"><input id="ru" type="number" min="0" placeholder="Upvotes"><input id="rd" type="number" min="0" placeholder="Downvotes"><input id="rh" type="number" min="0" placeholder="Age in hours"></div>
+<button id="rcalc">Calculate</button><ul id="rout"></ul>
+<p class="note">Hot is relative: compare two posts by entering both. Age is measured back from now, so a lower Hot-age value means newer.</p></section>
+
+<section class="card"><h2>3. Signal weights (editable, illustrative)</h2>
+<table id="weights"></table></section>
+
+<section class="card"><h2>4. Log your real posts</h2>
+<textarea id="ptext" rows="3" placeholder="Post text (used to learn what works for you)"></textarea>
+<div class="row"><label><input type="checkbox" id="pmedia"> Image or video</label><label><input type="checkbox" id="plink"> External link</label></div>
+<div class="grid"><input id="ptitle" placeholder="Post label"><input id="imp" type="number" min="0" placeholder="Views"><input id="m_upvotes" type="number" min="0" placeholder="Upvotes"><input id="m_comments" type="number" min="0" placeholder="Comments"><input id="m_awards" type="number" min="0" placeholder="Awards/shares"><input id="m_crossposts" type="number" min="0" placeholder="Crossposts"></div>
+<button id="add">Add post</button> <button id="clear" class="ghost">Clear log</button>
+<table id="log"></table></section>
+</main>
+<footer><p class="note">Data stays in your browser (localStorage). Built from public sources only.</p></footer>
+<script src="app.js"></script></body></html>
