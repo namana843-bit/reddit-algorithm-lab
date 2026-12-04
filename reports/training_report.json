@@ -1,0 +1,60 @@
+{
+  "platform": "Reddit",
+  "data": "SIMULATED (seeded generator, see backend/simulate.py)",
+  "n_train": 3200,
+  "n_test": 800,
+  "features": [
+    "hook_ok",
+    "hook_len",
+    "question",
+    "media",
+    "link",
+    "words_fit",
+    "hashtag_excess",
+    "caps_run",
+    "cta",
+    "lines",
+    "media_x_question"
+  ],
+  "test_r2_mlp": 0.7338944566825754,
+  "test_r2_ridge_baseline": 0.7252893885165035,
+  "test_r2_mean_baseline": 0.0,
+  "test_mse_mlp": 0.09799626348415426,
+  "history": [
+    {
+      "epoch": 0,
+      "train_mse": 0.12038142853514285,
+      "val_mse": 0.13223699850331952
+    },
+    {
+      "epoch": 25,
+      "train_mse": 0.094982585683442,
+      "val_mse": 0.1098567693456006
+    },
+    {
+      "epoch": 50,
+      "train_mse": 0.0930812166744192,
+      "val_mse": 0.10929952842908834
+    },
+    {
+      "epoch": 75,
+      "train_mse": 0.09171292650872732,
+      "val_mse": 0.11190360075835067
+    },
+    {
+      "epoch": 100,
+      "train_mse": 0.09201623308127624,
+      "val_mse": 0.11263935446934584
+    },
+    {
+      "epoch": 125,
+      "train_mse": 0.09070680231690885,
+      "val_mse": 0.10850003464869222
+    },
+    {
+      "epoch": 149,
+      "train_mse": 0.09070448296523827,
+      "val_mse": 0.11192738800354629
+    }
+  ]
+}
